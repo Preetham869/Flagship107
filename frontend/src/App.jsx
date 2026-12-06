@@ -4,6 +4,23 @@ import ProcessingDemo from './components/ProcessingDemo'
 
 const App = () => {
   const [status, setStatus] = useState('disconnected')
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('flagship107-theme') || 'dark'
+    } catch {
+      return 'dark'
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.body.dataset.theme = theme
+    try {
+      localStorage.setItem('flagship107-theme', theme)
+    } catch {
+      // Theme still works for the current session when storage is unavailable.
+    }
+  }, [theme])
 
   useEffect(() => {
     const checkBackend = async () => {
@@ -22,17 +39,20 @@ const App = () => {
   }, [])
 
   return (
-    <div className="app-container">
+    <div className="app-container" data-theme={theme}>
+      <button
+        className="theme-switch"
+        type="button"
+        onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+        title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      >
+        <span className="theme-switch-icon" aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span>
+        <span>{theme === 'dark' ? 'LIGHT MODE' : 'DARK MODE'}</span>
+      </button>
       {status === 'error' && (
-        <div style={{
-          backgroundColor: '#ef4444',
-          color: 'white',
-          padding: '8px 16px',
-          textAlign: 'center',
-          fontSize: '13px',
-          fontWeight: '500'
-        }}>
-          ⚠️ Backend connection failed. Ensure the server is running on port 8000.
+        <div className="backend-warning">
+          Backend connection failed. Ensure the server is running on port 8000.
         </div>
       )}
       <ProcessingDemo backendStatus={status} />
