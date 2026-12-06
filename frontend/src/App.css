@@ -1,7 +1,76 @@
+:root {
+  color-scheme: dark;
+  --fx-bg: #111311;
+  --fx-panel: #191c19;
+  --fx-panel-raised: #20231f;
+  --fx-border: #343832;
+  --fx-text: #e9e8df;
+  --fx-muted: #a4a69d;
+  --fx-accent: #e58a45;
+  --fx-accent-soft: rgba(229, 138, 69, .14);
+  --fx-green: #b8c96b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --fx-bg: #eeede4;
+  --fx-panel: #f8f7f0;
+  --fx-panel-raised: #e7e5d9;
+  --fx-border: #cbc9bb;
+  --fx-text: #171916;
+  --fx-muted: #66685f;
+  --fx-accent: #c65d27;
+  --fx-accent-soft: rgba(198, 93, 39, .12);
+  --fx-green: #8c9e42;
+}
+
 .app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--fx-bg);
+  color: var(--fx-text);
+  transition: background-color .22s ease, color .22s ease;
+}
+
+.backend-warning {
+  background: #8f342b;
+  color: #fff;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.theme-switch {
+  position: fixed;
+  z-index: 10000;
+  top: 14px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--fx-border);
+  border-radius: 3px;
+  background: var(--fx-panel);
+  color: var(--fx-text);
+  font: 700 10px/1.1 Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .12em;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--fx-accent);
+  background: var(--fx-accent-soft);
+}
+
+.theme-switch-icon {
+  color: var(--fx-accent);
+  font-size: 17px;
+  line-height: 12px;
 }
 
 @keyframes spin {
@@ -9,3 +78,68 @@
   100% { transform: rotate(360deg); }
 }
 
+/* Dark palette: replace the old blue/green product accents with the Figma amber. */
+:root[data-theme="dark"] #root [style*="#58a6ff"],
+:root[data-theme="dark"] #root [style*="#238636"],
+:root[data-theme="dark"] #root [style*="#1a237e"],
+:root[data-theme="dark"] #root [style*="#3949ab"] {
+  color: var(--fx-accent) !important;
+  border-color: color-mix(in srgb, var(--fx-accent) 42%, transparent) !important;
+}
+
+/* Warm light evidence-paper theme. Overrides legacy inline palette without changing component logic. */
+:root[data-theme="light"] body {
+  background: var(--fx-bg) !important;
+  color: var(--fx-text) !important;
+}
+
+:root[data-theme="light"] #root [style*="#0d1117"],
+:root[data-theme="light"] #root [style*="#161b22"],
+:root[data-theme="light"] #root [style*="#1e2832"],
+:root[data-theme="light"] #root [style*="#263238"],
+:root[data-theme="light"] #root [style*="#21262d"],
+:root[data-theme="light"] #root [style*="#30363d"],
+:root[data-theme="light"] #root [style*="#37474f"] {
+  background-color: var(--fx-panel) !important;
+  border-color: var(--fx-border) !important;
+}
+
+:root[data-theme="light"] #root [style*="#eceff1"],
+:root[data-theme="light"] #root [style*="#e6edf3"],
+:root[data-theme="light"] #root [style*="#f0f6fc"],
+:root[data-theme="light"] #root [style*="#c9d1d9"],
+:root[data-theme="light"] #root [style*="#cfd8dc"],
+:root[data-theme="light"] #root [style*="white"] {
+  color: var(--fx-text) !important;
+}
+
+:root[data-theme="light"] #root [style*="#8b949e"],
+:root[data-theme="light"] #root [style*="#90a4ae"],
+:root[data-theme="light"] #root [style*="#78909c"],
+:root[data-theme="light"] #root [style*="#b0bec5"] {
+  color: var(--fx-muted) !important;
+}
+
+:root[data-theme="light"] #root [style*="#58a6ff"],
+:root[data-theme="light"] #root [style*="#238636"],
+:root[data-theme="light"] #root [style*="#1a237e"],
+:root[data-theme="light"] #root [style*="#3949ab"] {
+  color: var(--fx-accent) !important;
+  border-color: color-mix(in srgb, var(--fx-accent) 42%, transparent) !important;
+}
+
+:root[data-theme="light"] #root input,
+:root[data-theme="light"] #root select,
+:root[data-theme="light"] #root textarea {
+  background: #fffdf6 !important;
+  color: var(--fx-text) !important;
+  border-color: var(--fx-border) !important;
+}
+
+@media (max-width: 700px) {
+  .theme-switch {
+    top: 10px;
+    right: 10px;
+    padding: 8px 10px;
+  }
+}
